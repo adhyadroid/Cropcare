@@ -29,7 +29,7 @@ CropCare addresses this challenge by monitoring soil moisture in real time and c
 | Arduino Uno | 1 | Main microcontroller |
 | Soil Moisture Sensor (Analog) | 1 | Measures soil moisture level |
 | 16×2 I2C LCD (0x27) | 1 | Displays moisture status and recommendations |
-| Jumper Wires | ~13 | Circuit connections |
+| Jumper Wires | ~8 | Circuit connections |
 | USB Type-B Cable | 1 | Power and code upload |
 
 ---
