@@ -9,7 +9,7 @@
 LiquidCrystal_I2C lcd(0x27, 16, 2);   // LCD address, columns, rows
 const int SENSOR_PIN = A0;            // Soil moisture sensor analog pin
 
-// ── Crop Selection 
+// Crop Selection 
 // Change this value to switch crops:
 // 1 = Rice | 2 = Wheat | 3 = Tomato
 #define RICE   1
@@ -18,13 +18,13 @@ const int SENSOR_PIN = A0;            // Soil moisture sensor analog pin
 
 int crop = RICE;
 
-// ── Moisture Thresholds 
+// Moisture Thresholds 
 // Higher threshold = crop tolerates drier soil
 const int RICE_THRESHOLD   = 400;
 const int WHEAT_THRESHOLD  = 550;
 const int TOMATO_THRESHOLD = 500;
 
-// ── Setup
+// Setup
 void setup() {
   Serial.begin(9600);
 
@@ -42,7 +42,7 @@ void setup() {
   lcd.clear();
 }
 
-// ── Main Loop 
+// Main Loop 
 void loop() {
 
   int moisture = readMoisture();
@@ -54,14 +54,14 @@ void loop() {
   delay(1000);
 }
 
-// ── Function: Read Moisture 
+// Function: Read Moisture 
 // Returns raw analog value (0–1023)
 // Higher value indicates drier soil.
 int readMoisture() {
   return analogRead(SENSOR_PIN);
 }
 
-// ── Function: Get Crop Name 
+// Function: Get Crop Name 
 String getCropName(int selectedCrop) {
 
   if (selectedCrop == RICE)
@@ -73,7 +73,7 @@ String getCropName(int selectedCrop) {
   return "Tomato";
 }
 
-// ── Function: Get Threshold 
+// Function: Get Threshold 
 // Returns the moisture threshold for the selected crop.
 int getThreshold(int selectedCrop) {
 
@@ -86,7 +86,7 @@ int getThreshold(int selectedCrop) {
   return TOMATO_THRESHOLD;
 }
 
-// ── Function: Display Data on LCD 
+// Function: Display Data on LCD 
 void displayData(int selectedCrop, int moistureVal, int thresh) {
 
   lcd.clear();
@@ -107,7 +107,7 @@ void displayData(int selectedCrop, int moistureVal, int thresh) {
   }
 }
 
-// ── Function: Serial Log 
+// Function: Serial Log 
 // Prints readings to Serial Monitor for debugging.
 void logToSerial(int selectedCrop, int moistureVal, int thresh) {
 
